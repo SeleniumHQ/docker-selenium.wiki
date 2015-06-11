@@ -20,9 +20,5 @@ make -Bnd | make2graph | dot -Tpng -o out.png
 open out.png
 ```
 
-From commit: 
-218568c55918956ff16f57bf3f2e94910ec41255
-
-
+[large image from commit: 218568c55918956ff16f57bf3f2e94910ec41255](https://cloud.githubusercontent.com/assets/569544/8117320/d9a5a452-104c-11e5-8764-fc0b1d6babde.png)
 ![image](https://cloud.githubusercontent.com/assets/569544/8117320/d9a5a452-104c-11e5-8764-fc0b1d6babde.png)
-[image](https://cloud.githubusercontent.com/assets/569544/8117320/d9a5a452-104c-11e5-8764-fc0b1d6babde.png)
