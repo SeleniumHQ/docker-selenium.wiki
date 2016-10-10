@@ -1,4 +1,4 @@
-These docker containers provided by SeleniumHQ are designed with an intention of you, the user, building your own images if you need more finely tuned specifications.
+These docker containers provided by SeleniumHQ are designed with the intention of you, the user, building your own images if you need more finely tuned specifications.
 
 By default, the docker containers are released with the intention to be used right out-of-the-gate with a stable ChromeDriver version, GeckoDriver version, Firefox and Chrome versions that are copacetic.
 
