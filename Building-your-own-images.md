@@ -30,4 +30,4 @@ $ docker build -t my-chrome-image --build-arg CHROME_DRIVER_VERSION=2.23 --build
 #=> build the node-chrome-debug image with a specific chromedriver and chrome version.
 ```
 
-*NOTE: The Selenium docker tags that are provided will be tested with appropriate versions that are compatible with one other. By building your own images with specific versions, you may run into situations where the ChromeDriver version you are using is **NOT** compatible with the Chrome version you are using.  If you run into these issues, please do not file an issue in this repository.*
+*NOTE: The Selenium docker tags that are provided will be tested with appropriate versions that are compatible with one other. By building your own images with specific versions, you may run into situations where the ChromeDriver version you are using is NOT compatible with the Chrome version you are using.  If you run into these issues, please do not file an issue in this repository.*
