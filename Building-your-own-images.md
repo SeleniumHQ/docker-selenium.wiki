@@ -20,3 +20,14 @@ $ BUILD_ARGS="--build-arg CHROME_DRIVER_VERSION=2.23 --build-arg CHROME_VERSION=
 $ BUILD_ARGS="--build-arg FIREFOX_VERSION=49.0.2" make firefox firefox_debug standalone_firefox
 #=> builds all firefox images with a specific version of firefox.  (NOTE: 3.0.0 introduces GeckoDriver, and might need to be specified as well
 ```
+
+Or if you want to build the images using plain old docker commands...
+
+```bash
+$ docker build -t my-firefox-image --build-arg FIREFOX_VERSION=48.0.1 NodeFirefox
+#=> build the node-firefox image with a specific firefox version.
+$ docker build -t my-chrome-image --build-arg CHROME_DRIVER_VERSION=2.23 --build-arg CHROME_VERSION=google-chrome-beta=53.0.2785.92-1 NodeChromeDebug
+#=> build the node-chrome-debug image with a specific chromedriver and chrome version.
+```
+
+*NOTE: The Selenium docker tags that are provided will be tested with appropriate versions that are compatible with one other. By building your own images with specific versions, you may run into situations where the ChromeDriver version you are using is **NOT** compatible with the Chrome version you are using.  If you run into these issues, please do not file an issue in this repository.*
