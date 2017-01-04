@@ -6,14 +6,14 @@ The Selenium 3.0 images are now available on Docker Hub, and are ready to be use
 ### *Using bare commands...*
 
 ```bash
-$ docker pull selenium/hub:3.0.0-actinium
+$ docker pull selenium/hub:3
 #=> pull down 3.0 hub image
-$ docker pull selenium/node-chrome:3.0.0-actinium
+$ docker pull selenium/node-chrome:3
 #=> pull down 3.0 node-chrome image. (firefox is, of course also available)
 
-$ docker run -d --name selenium-hub -p 4444:4444 selenium/hub:3.0.0-actinium
+$ docker run -d --name selenium-hub -p 4444:4444 selenium/hub:3
 #=> start up the hub and expose 4444
-$ docker run -d --link selenium-hub:hub selenium/node-chrome:3.0.0-actinium
+$ docker run -d --link selenium-hub:hub selenium/node-chrome:3
 #=> start up a chrome node that connects to the running hub
 ```
 
