@@ -22,12 +22,12 @@ $ docker run -d --link selenium-hub:hub selenium/node-chrome:3
 ```yaml
 ---
 hub:
-  image: selenium/hub:3.0.0-actinium
+  image: selenium/hub:3
   ports:
     - 4444:4444
 
 chrome:
-  image: selenium/node-chrome:3.0.0-actinium
+  image: selenium/node-chrome:3
   links:
     - hub
 ```
