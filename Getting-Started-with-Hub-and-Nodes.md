@@ -32,3 +32,54 @@ $ docker run --link selenium-hub:hub selenium/node-chrome
 ```
 
 ## Step 3: Running tests
+
+**Note**: Please consult the [official documentation](https://seleniumhq.github.io/docs/) if you are having issues with the following code.
+
+### Java
+```java
+import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.remote.DesiredCapabilities;
+
+public class MyTest {
+
+  Capabilities chromeCapabilities = DesiredCapabilities.chrome();
+  Capabilities firefoxCapabilities = DesiredCapabilities.firefox();
+
+  public static void main() {
+    WebDriver chrome = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), chromeCapabilities);
+    WebDriver firefox = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), firefoxCapabilities);
+
+    // run against chrome
+    chrome.get("https://www.google.com");
+    System.out.println(chrome.getTitle());
+
+    // run against firefox
+    firefox.get("https://www.google.com");
+    System.out.println(firefox.getTitle());
+  
+    chrome.quit();
+    firefox.quit();
+  }
+}
+```
+
+### Ruby
+
+```ruby
+require 'selenium-webdriver'
+
+chrome_capabilities = Selenium::WebDriver::Remote::Capabilities.chrome()
+firefox_capabilities = Selenium::WebDriver::Remote::Capabilities.firefox()
+
+chrome = Selenium::WebDriver.for(:remote, :url => 'http://localhost:4444/wd/hub', :desired_capabilities => chrome_capabilities)
+firefox = Selenium::WebDriver.for(:remote, :url => 'http://localhost:4444/wd/hub', :desired_capabilities => firefox_capabilities)
+
+chrome.get('http://google.com')
+puts chrome.title
+
+firefox.get('http://google.com')
+puts firefox.title
+
+chrome.quit
+firefox.quit
+```
