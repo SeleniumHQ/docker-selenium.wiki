@@ -132,7 +132,7 @@ print(firefox.title)
 chrome.quit()
 firefox.quit()
 ```
-###JavaScript
+### JavaScript
 
 ```javascript
 /**
