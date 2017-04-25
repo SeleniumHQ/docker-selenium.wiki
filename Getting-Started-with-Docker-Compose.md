@@ -19,7 +19,7 @@ chrome:
     environment:
       - DBUS_SESSION_BUS_ADDRESS=/dev/null
     volumes:
-      - /dev/shm:/dev/shm
+      - /dev/shm:/dev/shm # Mitigates the Chromium issue described at https://code.google.com/p/chromium/issues/detail?id=519952
 
 firefox:
     image: selenium/node-firefox
