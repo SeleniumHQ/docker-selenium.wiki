@@ -134,7 +134,7 @@ firefox.quit()
 ```
 ###JavaScript
 
-```
+```javascript
 /**
 * Refer: [here](https://github.com/SeleniumHQ/selenium/blob/master/javascript/node/selenium-webdriver/example/google_search_test.js)
 */
