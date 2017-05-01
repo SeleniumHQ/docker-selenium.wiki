@@ -16,8 +16,6 @@ chrome:
     image: selenium/node-chrome
     links:
       - selenium-hub:hub
-    environment:
-      - DBUS_SESSION_BUS_ADDRESS=/dev/null
     volumes:
       - /dev/shm:/dev/shm # Mitigates the Chromium issue described at https://code.google.com/p/chromium/issues/detail?id=519952
 
@@ -25,8 +23,6 @@ firefox:
     image: selenium/node-firefox
     links:
       - selenium-hub:hub
-    environment:
-      - DBUS_SESSION_BUS_ADDRESS=/dev/null
 ```
 
 Open a shell, navigate to the directory of the newly created YAML file, and use the following command:
