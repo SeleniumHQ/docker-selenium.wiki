@@ -4,7 +4,7 @@ This is a step-by-step introduction to using the official [Selenium Docker](http
 
 ## Step 1: Write the docker-compose.yml file
 
-To begin, create a new text file called `docker-compose.yml` in an empty directory with the following contents:
+To begin, create a new file called `docker-compose.yml` in an empty directory with the following contents:
 
 ```YAML
 selenium-hub:
