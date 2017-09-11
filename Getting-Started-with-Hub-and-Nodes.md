@@ -27,7 +27,7 @@ $ docker run --link selenium-hub:hub selenium/node-chrome
 
 ### Running the Firefox node
 ```bash
-$ docker run --link selenium-hub:hub selenium/node-chrome
+$ docker run --link selenium-hub:hub selenium/node-firefox
 # Run the firefox node and link it to the `--name` we specified for the hub.
 ```
 
