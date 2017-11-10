@@ -68,8 +68,8 @@ public class MyTest {
   Capabilities firefoxCapabilities = DesiredCapabilities.firefox();
 
   public static void main() {
-    WebDriver chrome = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), chromeCapabilities);
-    WebDriver firefox = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), firefoxCapabilities);
+    RemoteWebDriver chrome = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), chromeCapabilities);
+    RemoteWebDriver firefox = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), firefoxCapabilities);
 
     // run against chrome
     chrome.get("https://www.google.com");
