@@ -51,7 +51,7 @@ $ docker-compose scale firefox=5
 
 ## Step 3: Customizing with environment variables
 
-Configuration of the selenium hub and nodes is handled primarily though docker [environment variables](https://docs.docker.com/compose/environment-variables/). For a full list of environment variables supported on each image, find your image at [Docker](https://hub.docker.com/u/selenium/) and check the "Selenium Configuration" section of the "Dockerfile" tab. ***Note***: The node-chrome-debug and node-firefox-debug images inherit their Selenium Configuration options from their non-debug variants.
+Configuration of the selenium hub and nodes is handled primarily through docker [environment variables](https://docs.docker.com/compose/environment-variables/). For a full list of environment variables supported on each image, find your image at [Docker](https://hub.docker.com/u/selenium/) and check the "Selenium Configuration" section of the "Dockerfile" tab. ***Note***: The node-chrome-debug and node-firefox-debug images inherit their Selenium Configuration options from their non-debug variants.
 
 ## Step 4: Running tests
 
