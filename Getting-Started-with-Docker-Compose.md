@@ -10,19 +10,21 @@ To begin, create a new file called `docker-compose.yml` in an empty directory wi
 selenium-hub:
   image: selenium/hub
   ports:
-    - "4444:4444"
+  - 4444:4444
 
 chrome:
-    image: selenium/node-chrome
-    links:
-      - selenium-hub:hub
-    volumes:
-      - /dev/shm:/dev/shm # Mitigates the Chromium issue described at https://code.google.com/p/chromium/issues/detail?id=519952
+  image: selenium/node-chrome
+  links:
+  - selenium-hub:hub
+  volumes:
+  - /dev/shm:/dev/shm # Mitigates the Chromium issue described at https://code.google.com/p/chromium/issues/detail?id=519952
 
 firefox:
-    image: selenium/node-firefox
-    links:
-      - selenium-hub:hub
+  image: selenium/node-firefox
+  environment:
+    HUB_PORT_4444_TCP_ADDR: hub
+  links:
+  - selenium-hub:hub
 ```
 
 Open a shell, navigate to the directory of the newly created YAML file, and use the following command:
