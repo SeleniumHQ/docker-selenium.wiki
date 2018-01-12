@@ -18,7 +18,9 @@ $ BUILD_ARGS="--build-arg CHROME_DRIVER_VERSION=2.23 --build-arg CHROME_VERSION=
 
 ```bash
 $ BUILD_ARGS="--build-arg FIREFOX_VERSION=49.0.2" make firefox firefox_debug standalone_firefox
-#=> builds all firefox images with a specific version of firefox.  (NOTE: 3.0.0 introduces GeckoDriver, and might need to be specified as well
+#=> builds all Firefox images with a specific version of Firefox.  (NOTE: 3.0.0 introduces GeckoDriver, and might need to be specified as well
+# You can also build the Firefox images with the Nightly build
+$ BUILD_ARGS="--build-arg FIREFOX_VERSION=nightly" make firefox firefox_debug standalone_firefox
 ```
 
 Or if you want to build the images using plain old docker commands...
