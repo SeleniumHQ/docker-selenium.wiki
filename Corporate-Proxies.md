@@ -19,7 +19,7 @@ Setting a proxy for running Chrome
 There are a couple of options here. You can add a build arg in Selenium, which will be added as a parameter to Chrome when it is executed. For example:
 
     DesiredCapabilities capabilities = DesiredCapabilities.chrome();
-    capabilities.setCapability("chrome.switches", Arrays.asList("--proxy "http=http://proxyserver:port/;https=http://proxyserver:port/\""));
+    capabilities.setCapability("chrome.switches", Arrays.asList("--proxy \"http=http://proxyserver:port/;https=http://proxyserver:port/\""));
     WebDriver driver = new ChromeDriver(capabilities);
 
 Note that this won't work if the proxy requires username and password auth. (This is a bug in Chrome, please star the issue here if it is a pain point for you.  eg this won't work:
