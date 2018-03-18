@@ -6,6 +6,6 @@ Before you start releasing, ensure that in the TravisCI [configuration](https://
 2. `# VERSION=3.5.3-<element> make generate_all`
 3. Mass replace in directory the old version, with the new
 4. `# git commit -am "3.5.3-<element> release"`
-5. `# git tag 3.5.3-<element>; git push 3.5.3-<element>`
+5. `# git tag 3.5.3-<element>; git push --tags`
 
 * `<element>` can be explained better [here](https://github.com/SeleniumHQ/docker-selenium/wiki/Tagging-Convention).
