@@ -17,7 +17,7 @@ chrome:
   links:
   - selenium-hub:hub
   environment:
-    HUB_HOST: hub
+     HUB_PORT_4444_TCP_ADDR: hub
   volumes:
   - /dev/shm:/dev/shm # Mitigates the Chromium issue described at https://code.google.com/p/chromium/issues/detail?id=519952
 
