@@ -13,6 +13,9 @@ This is a step-by-step introduction to using the official Selenium Docker images
 
 Now that we have the images pulled down, let's run them.
 
+#### A note about using `--link` in the examples
+This option can be used for a single host scenario (hub and nodes running in a single machine), but it is not recommended for longer term usage since this is a docker [legacy feature](https://docs.docker.com/compose/compose-file/#links). It could serve you as an option for a proof of concept, and for simplicity it is used in the examples shown from now on. To use the images without `--link` please check this [section](https://github.com/SeleniumHQ/docker-selenium/blob/master/README.md#selenium-grid-hub-and-nodes).
+
 ### Running the Hub
 ```bash
 $ docker run -p 4444:4444 --name selenium-hub selenium/hub
