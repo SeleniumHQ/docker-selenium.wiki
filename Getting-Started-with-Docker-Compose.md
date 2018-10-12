@@ -7,26 +7,30 @@ This is a step-by-step introduction to using the official [Selenium Docker](http
 To begin, create a new file called `docker-compose.yml` in an empty directory with the following contents:
 
 ```YAML
-selenium-hub:
-  image: selenium/hub
-  ports:
-  - 4444:4444
+version: '2'
+services:
+  firefox:
+    image: selenium/node-firefox:3.14.0-gallium
+    volumes:
+      - /dev/shm:/dev/shm
+    depends_on:
+      - hub
+    environment:
+      HUB_HOST: hub
 
-chrome:
-  image: selenium/node-chrome
-  links:
-  - selenium-hub:hub
-  environment:
-     HUB_PORT_4444_TCP_ADDR: hub
-  volumes:
-  - /dev/shm:/dev/shm # Mitigates the Chromium issue described at https://code.google.com/p/chromium/issues/detail?id=519952
+  chrome:
+    image: selenium/node-chrome:3.14.0-gallium
+    volumes:
+      - /dev/shm:/dev/shm
+    depends_on:
+      - hub
+    environment:
+      HUB_HOST: hub
 
-firefox:
-  image: selenium/node-firefox
-  environment:
-    HUB_PORT_4444_TCP_ADDR: hub
-  links:
-  - selenium-hub:hub
+  hub:
+    image: selenium/hub:3.14.0-gallium
+    ports:
+      - "4444:4444"
 ```
 
 Open a shell, navigate to the directory of the newly created YAML file, and use the following command:
