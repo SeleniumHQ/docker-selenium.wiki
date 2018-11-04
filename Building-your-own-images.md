@@ -7,6 +7,13 @@ How to
 
 You are able to utilize our [Makefile](https://github.com/seleniumhq/docker-selenium/blob/master/Makefile) to build your own images with your own finely tuned configurations.
 
+### Before Starting
+Since the Makefile is used to build all the images, we try to reduce the amount of duplicated code with the directory structure of the project. Therefore, before being able to run a `docker build ...` instruction, it is necessary to generate the Dockerfiles by running:
+
+```bash
+make generate_all
+```
+
 ### Specify ChromeDriver and Chrome versions
 
 ```bash
@@ -28,7 +35,7 @@ Or if you want to build the images using plain old docker commands...
 ```bash
 $ docker build -t my-firefox-image --build-arg FIREFOX_VERSION=48.0.1 NodeFirefox
 #=> build the node-firefox image with a specific firefox version.
-$ docker build -t my-chrome-image --build-arg CHROME_DRIVER_VERSION=2.23 --build-arg CHROME_VERSION=google-chrome-beta=53.0.2785.92-1 NodeChromeDebug
+$ docker build -t my-chrome-image --build-arg CHROME_DRIVER_VERSION=2.23 --build-arg CHROME_VERSION=google-chrome-beta=53.0.2785.92-1 NodeChrome
 #=> build the node-chrome-debug image with a specific chromedriver and chrome version.
 ```
 
