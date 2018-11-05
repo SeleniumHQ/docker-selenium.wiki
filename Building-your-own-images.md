@@ -32,6 +32,8 @@ $ BUILD_ARGS="--build-arg FIREFOX_VERSION=nightly" make firefox firefox_debug st
 
 Or if you want to build the images using plain old docker commands...
 
+*(for the Chrome example, bare in mind that the version needs to be available and provided by Google, and they don't keep old versions available. If you need an old version, you would need to find it from a trusted source)*
+
 ```bash
 $ docker build -t my-firefox-image --build-arg FIREFOX_VERSION=48.0.1 NodeFirefox
 #=> build the node-firefox image with a specific firefox version.
