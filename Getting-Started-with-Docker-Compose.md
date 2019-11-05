@@ -63,7 +63,7 @@ Configuration of the selenium hub and nodes is handled primarily through docker 
 
 ## Step 4: Running tests
 
-**Note**: Please consult the [official documentation](https://seleniumhq.github.io/docs/) if you are having issues with the following code.
+**Note**: Please consult the [official documentation](https://selenium.dev/documentation) if you are having issues with the following code.
 
 ### Java
 ```java
