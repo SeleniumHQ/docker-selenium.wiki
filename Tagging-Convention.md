@@ -3,7 +3,7 @@ In order to prevent pushing up to existing tags and breaking existing functional
 #### Selenium 4.x and above
 
 ```
-<Major>.<Minor>.<Patch>-<YearMonthDay>
+<Major>.<Minor>.<Patch>-<YYYYMMDD>
 ```
 Notes:
 - The `<Major>.<Minor>.<Patch>` bit matches the Selenium versions that will be downloaded.
