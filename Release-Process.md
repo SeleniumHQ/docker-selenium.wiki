@@ -5,7 +5,7 @@ For Selenium 4, `trunk` branch
 2. `# VERSION=4.0.0 BUILD_DATE=$(date '+%Y%m%d') make generate_all` (use the version of the Grid being released)
 3. Mass replace in the directory the old version, with the new (e.g. old - 4.0.0-20200620 with new - 4.0.1-20200720)
 4. `# git commit -am "4.0.0-<YYYYMMDD> [deploy]"`
-6. `# git push origin trunk && git push --tags`
+6. `# git push origin trunk`
 
 For Selenium 3, `selenium-3` branch. This branch is still released until Selenium 4 is released.
 1. Pull down the latest changes from master
