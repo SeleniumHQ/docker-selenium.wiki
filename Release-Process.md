@@ -12,7 +12,7 @@ Here are the simple steps to release a new set of docker-selenium images.
     1. e.g. `git commit -m "Grid version X.Y prerelease [deploy][prerelease]"`
 
 ### For Selenium 3, `selenium-3` branch. This branch is still released until Selenium 4 is released.
-1. Pull down the latest changes from master
+1. Pull down the latest changes from `selenium-3`
 2. `# VERSION=3.141.59-<YYYYMMDD> make generate_all`
 3. Mass replace in the directory the old version, with the new
 4. `# git commit -am "3.141.59-<YYYYMMDD> release"`
