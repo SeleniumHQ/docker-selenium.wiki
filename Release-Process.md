@@ -1,6 +1,5 @@
 Here are the simple steps to release a new set of docker-selenium images.
 
-### For Selenium 4, `trunk` branch
 1. Pull down the latest changes from master
 2. Trigger the release with an empty commit and add `[deploy]` to the commit message.
     1. e.g. `git commit --allow-empty -m "Trigger release [deploy]"`
