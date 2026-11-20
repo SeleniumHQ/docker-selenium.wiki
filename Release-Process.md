@@ -58,7 +58,7 @@ What it does:
 8. Deletes the `nightly` tag and release.
 9. Commits `[ci] Update tag <tag> in docs and files` to `trunk`, with `[skip test]` in the message.
 10. Creates the GitHub release `<version>-<date>`. The notes come from `generate_release_notes.sh`.
-11. Updates the Docker Hub descriptions (`update-dockerhub-description.yml`), from the files in `docs/docker-hub/`.
+11. Updates the Docker Hub descriptions (`update-dockerhub-description.yml`), from the files in `docs/docker-hub/`. This step fails if the newest `CHANGELOG/<grid version>/` folder is missing a browser. Step 4 fixes that.
 
 ## 3. Helm chart release
 
@@ -73,26 +73,32 @@ Check that it finished.
 
 ## 4. Images for older browser versions
 
-Optional. These workflows rebuild Node and Standalone images for older browser versions on top of the new Grid release:
+These workflows rebuild Node and Standalone images for older browser versions on top of the new Grid release.
+
+Run [`release-all-browser-versions.yml`](https://github.com/SeleniumHQ/docker-selenium/actions/workflows/release-all-browser-versions.yml). It starts the four browser workflows below with the same inputs. Do not also start them yourself, or each browser builds twice.
 
 - [`release-chrome-versions.yml`](https://github.com/SeleniumHQ/docker-selenium/actions/workflows/release-chrome-versions.yml)
 - [`release-chrome-for-testing-versions.yml`](https://github.com/SeleniumHQ/docker-selenium/actions/workflows/release-chrome-for-testing-versions.yml)
 - [`release-edge-versions.yml`](https://github.com/SeleniumHQ/docker-selenium/actions/workflows/release-edge-versions.yml)
 - [`release-firefox-versions.yml`](https://github.com/SeleniumHQ/docker-selenium/actions/workflows/release-firefox-versions.yml)
-- [`release-all-browser-versions.yml`](https://github.com/SeleniumHQ/docker-selenium/actions/workflows/release-all-browser-versions.yml)
+
+Run a single browser workflow only to redo one browser.
 
 Inputs to set:
 
 | Input | Value |
 |---|---|
 | `grid-version` | The new Grid version, for example `4.53.0`. |
-| `build-date` | The build date of the release tag, for example `20261117`. The default is an older date, so always set it. |
 | `push-image` | `true`. The default is `false`, which only builds and tests. |
 | `pr-changelog` | `true` (default). |
 
+The single browser workflows also have `build-date`. Its default is updated by the deploy commit, so it already matches the new release tag. `release-all-browser-versions.yml` does not pass it, so the default is used.
+
 Keep the default `browser-versions` list. It leaves out versions that cannot be installed on the current base image.
 
-When the images are pushed, `create-changelog-pr.yml` opens a pull request that adds `CHANGELOG/<grid version>/<browser>_<version>.md` and refreshes the version matrix. Merge it.
+When the images are pushed, `create-changelog-pr.yml` opens one pull request per browser. Each adds `CHANGELOG/<grid version>/<browser>_<version>.md`, refreshes the version matrix and regenerates `docs/docker-hub/_versions.json`.
+
+Merge all four pull requests. Do this step for every release: the Docker Hub descriptions read their browser versions from the newest `CHANGELOG/<grid version>/` folder, and fail if a browser is missing from it. After the last merge, check that [Update Docker Hub descriptions](https://github.com/SeleniumHQ/docker-selenium/actions/workflows/update-dockerhub-description.yml) passed on `trunk`. If it did not, run it by hand.
 
 ## After the release
 
