@@ -30,13 +30,13 @@ You can also start it by pushing a commit to `trunk` whose message contains `[de
 
 Useful inputs:
 
-| Input | Use |
-|---|---|
-| `version` | Use a specific Selenium version instead of the latest stable one. |
-| `build-date` | Use a specific build date in the tag (`YYYYMMDD`). By default it is the upstream build date. |
-| `skip-test` | Skip the tests. Use only to redo a release that already passed. |
-| `skip-build-push-image` | Skip building and pushing images. |
-| `skip-commit` | Do not commit the tag updates to `trunk`. |
+| Input | Use | Default |
+|---|---|---|
+| `version` | Use a specific Selenium version instead of the latest stable one. | empty (latest stable) |
+| `build-date` | Use a specific build date in the tag (`YYYYMMDD`). | empty (upstream build date) |
+| `skip-test` | Skip the tests. Use only to redo a release that already passed. | `false` |
+| `skip-build-push-image` | Skip building and pushing images. | `false` |
+| `skip-commit` | Do not commit the tag updates to `trunk`. | `false` |
 
 What it does:
 
