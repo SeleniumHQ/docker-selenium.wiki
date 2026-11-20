@@ -96,9 +96,11 @@ The single browser workflows also have `build-date`. Its default is updated by t
 
 Keep the default `browser-versions` list. It leaves out versions that cannot be installed on the current base image.
 
-When the images are pushed, `create-changelog-pr.yml` opens one pull request per browser. Each adds `CHANGELOG/<grid version>/<browser>_<version>.md`, refreshes the version matrix and regenerates `docs/docker-hub/_versions.json`.
+When the images are pushed, `create-changelog-pr.yml` opens the pull request `[ci] CHANGELOG for Node/Standalone browser versions with Grid <version>` from the branch `browser-node-changelog`. Each browser run adds a commit to it with `CHANGELOG/<grid version>/<browser>_<version>.md`, the refreshed version matrix and a regenerated `docs/docker-hub/_versions.json`.
 
-Merge all four pull requests. Do this step for every release: the Docker Hub descriptions read their browser versions from the newest `CHANGELOG/<grid version>/` folder, and fail if a browser is missing from it. After the last merge, check that [Update Docker Hub descriptions](https://github.com/SeleniumHQ/docker-selenium/actions/workflows/update-dockerhub-description.yml) passed on `trunk`. If it did not, run it by hand.
+If some versions fail, rerun the failed jobs. A rerun adds the missing files to the same pull request.
+
+Merge the pull request after all four browser runs have finished. Do this for every release: the Docker Hub descriptions read their browser versions from the newest `CHANGELOG/<grid version>/` folder, and fail if a browser is missing from it. After the merge, check that [Update Docker Hub descriptions](https://github.com/SeleniumHQ/docker-selenium/actions/workflows/update-dockerhub-description.yml) passed on `trunk`. If it did not, run it by hand.
 
 ## After the release
 
